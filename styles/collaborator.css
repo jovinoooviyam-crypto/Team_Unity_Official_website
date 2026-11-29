@@ -263,4 +263,5 @@ body {
 
 .contact-number {
   color: var(--paper);
+  text-decoration: none;
 }
