@@ -260,3 +260,7 @@ body {
   padding-right: 20px;
   font-size: 10px;
 }
+
+.contact-number {
+  color: var(--paper);
+}
