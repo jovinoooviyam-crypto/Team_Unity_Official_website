@@ -435,7 +435,7 @@
 
           <!-- Contact Form -->
           <form class="contact-form" id="contactForm">
-            <div class="warn">*This feature is under testing, No action will occur. Thank you for the understanding.</div>
+            <!-- <div class="warn">*This feature is under testing, No action will occur. Thank you for the understanding.</div> -->
             <div class="form-row">
               <label>
                 Name
@@ -450,7 +450,7 @@
             <div class="form-row">
               <label>
                 Phone
-                <input name="phone" placeholder="Your phone number">
+                <input type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" name="phone" placeholder="Your phone number" required oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)">
               </label>
               <label>
                 Category
@@ -589,6 +589,7 @@
   </div>
 
   <!-- JavaScript -->
+  <script type="module" src="scripts/supabase-contactform.js"></script>
   <script src="scripts/main.js"></script>
   <script src="scripts/trainer-flow.js"></script>
   <script src="data/projects-data.js"></script>
