@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://teamunity62.vercel.app/sitemap.xml
+Sitemap: https://teamunity62.vercel.app/sitemap.xml
