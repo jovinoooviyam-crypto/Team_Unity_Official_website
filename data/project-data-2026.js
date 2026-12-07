@@ -928,67 +928,69 @@ in maintaining a clean and healthy environment.`,
         description: `Team Unity participated in the Sindhi College Rural Camp at Padur, Sriperumbudur, with one member presenting Thirumarakkal and Karagam. The performance promoted traditional Tamil culture, encouraged community interaction, and highlighted the importance of cultural awareness and social responsibility.`,
         mappingtag: "20261015",
     },
+
+    {
+        ID: "performance",
+        image: "/api/drive-image/1ItJ0a5I_t2kW9IgFkL6pk5x12lR5IG6n",
+        imageSlider: [
+            "/api/drive-image/1A40lc5dmMzzgoKx-Vh5MZaT_K0Eqiw2k",
+            "/api/drive-image/1yG7nk7FsmzKP1M1ygAsc41BmZ0OoJGZZ",
+            "/api/drive-image/1iyfCF8ZYEV5pt0CcYsAK6XzQ5Amrtz9n",
+            "/api/drive-image/1iyfCF8ZYEV5pt0CcYsAK6XzQ5Amrtz9n",
+            "/api/drive-image/1GtpTSti9NH1_Y2GAVofAbzQepzV80HQJ",
+        ],
+        date: "Date: 01-11-2026",
+        venue: "Sai Ram Engineering College, Tambaram",
+        description: `Team Unity participated as the Traditional Arts Partner in Thithikkum Deepavali 2026, organized by Gold Heart Foundation at Sai Ram Engineering College, Tambaram. In collaboration with Karpithiru and Muzhakkam, the team brought traditional Tamil art forms to the celebration, sharing the joy of Deepavali with more than 2,300 children while promoting cultural heritage and community engagement.`,
+        mappingtag: "20261101",
+    },
+
+    {
+        ID: "workshop",
+        image: "/api/drive-image/1A0kmoK_cCpRkJzl9rsNH0JOZ0av06ddF",
+        imageSlider: [
+            "/api/drive-image/1rlOZitqSL91F0jhV-evdsRMuBZiyedFI",
+            "/api/drive-image/1oAxTYKCwB9nxsExGONe06AqDBM9gYpOo",
+            "/api/drive-image/1J19rulc_enk7WL9KPMzxPv5HFyelgqmI",
+            "/api/drive-image/1DO5De9SmsntJVqSELK7PuS5i6QPFy_B3",
+            "/api/drive-image/1gDIjNUXIwCQkMnfZDAGKsqRbK-_0h5Ca"
+        ],
+        date: "Date: 05-11-2026",
+        venue: "IMH KILPAUK ",
+        description: `Team Unity collaborated with The Open House to conduct a three-day workshop on 29 October, 30 October and 5 November 2026 at IMH Kilpauk for BETA employees. Organized by IMH Kilpauk, the workshop introduced shadow puppetry, puppetry and mime as creative tools for child therapy. Team Unity contributed its expertise in performing arts, while The Open House facilitated the shadow puppetry and puppetry sessions, highlighting the role of creative arts in supporting children's well-being.`,
+        mappingtag: "20261105",
+    },
+
+    {
+        ID: "performance",
+        image: "/api/drive-image/13WdeRR2TaTvuTkR3bcupshq44bEmn_Ne",
+        imageSlider: [
+            "/api/drive-image/13WdeRR2TaTvuTkR3bcupshq44bEmn_Ne",
+            // "/api/drive-image/",
+            // "/api/drive-image/",
+            // "/api/drive-image/",
+        ],
+        date: "Date: 06-11-2026",
+        venue: "chennai central ",
+        description: `Team Unity participated in KUT Deepavali – Pudumuyarchi Deepavali, organized by Karunai Ullangal Trust on 6 November 2026 at the Community Hall, Walltax Road. Alongside Alternative Media Centre, Team Unity presented live cultural performances, bringing traditional arts into a celebration focused on sharing the joy of Deepavali with children and promoting inclusivity and community engagement.`,
+        mappingtag: "20261106",
+    },
+
+    {
+        ID: "performance",
+        image: "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
+        imageSlider: [
+            "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
+            "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
+            "/api/drive-image/",
+            "/api/drive-image/",
+        ],
+        date: "Date: 09-11-2026",
+        venue: "Thiruvellavoyal, Minjur",
+        description: `Team Unity participated in the Diwali celebration held on 9 November 2026 at SRDS Home for Children, Thiruvellavoyal, Tamil Nadu, for 110 children and 25 staff members. Supported and promoted by Toon Life, the celebration included new dresses, meals and gifts. Team Unity contributed through live performances of traditional Tamil art forms and Bharathanatyam, spreading festive joy and promoting cultural engagement.`,
+        mappingtag: "20261109",
+    },
 /*
-    {
-        ID: "awarness",
-        image: "/api/drive-image/",
-        imageSlider: [
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-        ],
-        date: "Date: ",
-        venue: "",
-        description: ``,
-        mappingtag: "",
-    },
-
-    {
-        ID: "awarness",
-        image: "/api/drive-image/",
-        imageSlider: [
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-        ],
-        date: "Date: ",
-        venue: "",
-        description: ``,
-        mappingtag: "",
-    },
-
-    {
-        ID: "awarness",
-        image: "/api/drive-image/",
-        imageSlider: [
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-        ],
-        date: "Date: ",
-        venue: "",
-        description: ``,
-        mappingtag: "",
-    },
-
-    {
-        ID: "awarness",
-        image: "/api/drive-image/",
-        imageSlider: [
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-        ],
-        date: "Date: ",
-        venue: "",
-        description: ``,
-        mappingtag: "",
-    },
-
     {
         ID: "awarness",
         image: "/api/drive-image/",

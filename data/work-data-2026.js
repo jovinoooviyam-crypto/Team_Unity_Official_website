@@ -477,43 +477,45 @@ window.worksData2026 = [
   description: "Description: One Team Unity member presented Thirumarakkal and Karagam at the Sindhi College Rural Camp, Padur, promoting Tamil folk arts and cultural awareness.",
   search: "20261015",
 },
+
+// NOV
+
+{
+  id: 45,
+  title: "THITHUKKUM DEEPAVALI 2O26",
+  tags: ["Performance"],
+  date: "01-11-2026",
+  description: "Description: Team Unity served as the Traditional Arts Partner at Thithikkum Deepavali 2026, celebrating with over 2,300 children through traditional Tamil art forms in collaboration with Gold Heart Foundation, Karpithiru and Muzhakkam.",
+  search: "20261101",
+},
+
+{
+  id: 46,
+  title: "IMH Kilpauk Workshop ",
+  tags: ["Workshop", "Therapy"],
+  date: "05-11-2026",
+  description: "Description: Team Unity and The Open House conducted a three-day performing arts workshop at IMH Kilpauk for BETA employees, introducing shadow puppetry, puppetry and mime as tools for child therapy.",
+  search: "20261105",
+},
+
+{
+  id: 47,
+  title: "KUT Deepavali – Pudumuyarchi Deepavali",
+  tags: ["Performance"],
+  date: "06-11-2026",
+  description: "Description: Team Unity collaborated with Alternative Media Centre to present cultural performances at KUT's Pudumuyarchi Deepavali celebration, organized by Karunai Ullangal Trust.",
+  search: "20261106",
+},
+
+{
+  id: 48,
+  title: "Diwali Celebration at SRDS Home for Children",
+  tags: ["Performance"],
+  date: "09-11-2026",
+  description: "Description: Team Unity presented traditional Tamil art forms and Bharathanatyam at the Diwali celebration at SRDS Home for Children, Thiruvellavoyal, sharing festive joy with 110 children and 25 staff members.",
+  search: "20261109",
+},
 /*
-{
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
-},
-
-{
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
-},
-
-{
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
-},
-
-{
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
-},
-
 {
   id: 5,
   title: "",
