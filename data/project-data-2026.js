@@ -1012,7 +1012,7 @@ in maintaining a clean and healthy environment.`,
     {
         ID: "awarness",
         image: "/api/drive-image/1izZVFIwowbKxcDHy-p_FNeT5D2EUIyfN",
-        imageslider: [
+        imageSlider: [
             "/api/drive-image/1ARiXUulvpwo592mw4gHP0LF0oTe1feXF",
             "/api/drive-image/1i6dqJ5_v8PmyeEng2Pmt1EaKJxY6X6Ud",
             "/api/drive-image/1cm0jdbT95tWiLGEmOkxuBpRGuDyHRO8g",
@@ -1042,7 +1042,7 @@ in maintaining a clean and healthy environment.`,
     {
         ID: "Na",
         image: "/api/drive-image/",
-        imageslider: [
+        imageSlider: [
             "/api/drive-image",
             "/api/drive-image",
         ],
