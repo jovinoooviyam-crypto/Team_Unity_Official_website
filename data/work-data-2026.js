@@ -517,32 +517,34 @@ window.worksData2026 = [
 },
 /*
 {
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
+  id: 49,
+  title: "Let Us Dream",
+  tags: ["Performance"],
+  date: "21-11-2026",
+  description: "Description: Team Unity presented traditional Tamil art forms at the Let Us Dream International Community Conference 2026 in Bengaluru, showcasing local cultural heritage on an international platform.",
+  search: "20261121",
+},
+*/
+// DEC
+
+{
+  id: 50,
+  title: "World AIDS day Awareness ",
+  tags: ["Performance", "Awarness"],
+  date: "01-12-2026",
+  description: "Description: Team Unity collaborated with SOW Care to present a live street play at Nexus Vijaya, Chennai, promoting HIV/AIDS awareness and reducing social stigma.",
+  search: "20261201",
 },
 
 {
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
+  id: 51,
+  title: "Lady Sivasamy Ghss Mylopore ",
+  tags: ["Collabrate", "Awarness"],
+  date: "04-12-2026",
+  description: "Description: Team Unity collaborated with Lady Sivaswami Ayyar Girls Higher Secondary School, Mylapore, to conduct an Anti-Drug Awareness Programme through street performances and drawing activities.",
+  search: "20261204",
 },
-
-{
-  id: 5,
-  title: "",
-  tags: [""],
-  date: "",
-  description: "Description: ",
-  search: "",
-},
-
+/*
 {
   id: 5,
   title: "",

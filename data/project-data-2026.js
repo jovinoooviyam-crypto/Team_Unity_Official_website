@@ -978,12 +978,12 @@ in maintaining a clean and healthy environment.`,
 
     {
         ID: "performance",
-        image: "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
+        image: "/api/drive-image/1gWSev3bxBhkJCU57C-H3qzwIqDonMuLf",
         imageSlider: [
-            "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
-            "/api/drive-image/16wo146KKvwXIZjDIINqlW7AKzOmqyI5M",
-            "/api/drive-image/",
-            "/api/drive-image/",
+            "/api/drive-image/1Z-NQoMlHS0YBTLqDu0PT-gtrGE-Y9dqy",
+            "/api/drive-image/1EGsAX781q1G1dWRR_bEEcrpqvSmlq0ON",
+            "/api/drive-image/16ukuiwICsMYGbk5NSPLzafCV0dPrnvfU",
+            "/api/drive-image/150-KfOQHgvyU2J-UnrEc4h9WrY2xE4PW",
         ],
         date: "Date: 09-11-2026",
         venue: "Thiruvellavoyal, Minjur",
@@ -992,7 +992,7 @@ in maintaining a clean and healthy environment.`,
     },
 /*
     {
-        ID: "awarness",
+        ID: "performance",
         image: "/api/drive-image/",
         imageSlider: [
             "/api/drive-image/",
@@ -1000,29 +1000,57 @@ in maintaining a clean and healthy environment.`,
             "/api/drive-image/",
             "/api/drive-image/",
         ],
-        date: "Date: ",
-        venue: "",
-        description: ``,
-        mappingtag: "",
+        date: "Date: 21-11-2026",
+        venue: "Christ University, Bangalore ",
+        description: `Team Unity participated in the Let Us Dream Triennial International Community Conference 2026, held from 19 to 21 November at Christ (Deemed to be University), Bengaluru, India. Invited by Agai Theatre of Voices, the team presented a live performance of traditional Tamil art forms on Day 3, showcasing local cultural wisdom on an international platform in alignment with the theme “Local Wisdom, Global Influence.”`,
+        mappingtag: "20261121",
+    },
+    */
+
+// DEC
+
+    {
+        ID: "awarness",
+        image: "/api/drive-image/1izZVFIwowbKxcDHy-p_FNeT5D2EUIyfN",
+        imageslider: [
+            "/api/drive-image/1ARiXUulvpwo592mw4gHP0LF0oTe1feXF",
+            "/api/drive-image/1i6dqJ5_v8PmyeEng2Pmt1EaKJxY6X6Ud",
+            "/api/drive-image/1cm0jdbT95tWiLGEmOkxuBpRGuDyHRO8g",
+            "/api/drive-image/1HVa6ngcZxEkJlYrjN4_4z9IPxAfaGVvh"
+        ],
+        date: "Date: 01-12-2026",
+        venue: "Nexus mall, chennai ",
+        description: `Team Unity collaborated with SOW Care to conduct a World AIDS Day Awareness Programme at Nexus Vijaya, Chennai. Through a live awareness play performed in a public space, the programme aimed to educate the public about HIV/AIDS, dispel misconceptions, reduce stigma and encourage greater understanding through community engagement.`,
+        mappingtag: "20261201",
     },
 
     {
         ID: "awarness",
-        image: "/api/drive-image/",
+        image: "/api/drive-image/1WNzGgt9aqxRjJf_zPWmkOsIJ9yTSw4O5",
         imageSlider: [
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
-            "/api/drive-image/",
+            "/api/drive-image/1edcO-7xCzpRrzNsWb00Cl7FUsmz5GB6F",
+            "/api/drive-image/1fneQxqy7d-FORoCahIVM_NG3Ka5Vtv71",
+            "/api/drive-image/19gV0NOeYmMqTjbmhX8_ndqJwD8PePkU-",
+            "/api/drive-image/1BEYi0gjZmmqOoFfAgp7zdw-R-lRh-KXK",
+        ],
+        date: "Date: 04-12-2026",
+        venue: "Mylapore",
+        description: `On 4 December 2026, Team Unity collaborated with Lady Sivaswami Ayyar Girls Higher Secondary School, Mylapore, to conduct an Anti-Drug Awareness Programme with the support of the Headmaster, Revathi (NSS Coordinator) and Magesh. Through street performances and drawing activities, the programme used creative and visual communication to raise public awareness about the harmful effects of drug abuse.`,
+        mappingtag: "20261204",
+    },
+/*
+    {
+        ID: "Na",
+        image: "/api/drive-image/",
+        imageslider: [
+            "/api/drive-image",
+            "/api/drive-image",
         ],
         date: "Date: ",
         venue: "",
         description: ``,
         mappingtag: "",
     },
-  
-  
-
 
     */
 
