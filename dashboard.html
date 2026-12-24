@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16264c">
+
+    <title>Member Dashboard | TEAM UNITY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <script type="module" src="scripts/dashboard.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <a class="dashboard-brand" href="index.html" aria-label="TEAM UNITY home">
+            <div class="brand-mark">
+                <img src="src/UNITY_LOGO_512x512.png" alt="TEAM UNITY logo">
+            </div>
+
+            <span>
+                <small>WELCOME TO</small>
+                <strong>TEAM UNITY</strong>
+            </span>
+        </a>
+
+        <div class="sidebar-member">
+
+            <div class="avatar" id="sidebarAvatar">TU</div>
+
+            <div>
+                <strong id="sidebarName">Member</strong>
+                <small id="sidebarRole">TEAM UNITY MEMBER</small>
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+
+            <a class="nav-link active"
+               href="#overview"
+               data-section="overview"
+               aria-current="page">
+
+                <i class="bx bx-grid-alt"></i>
+                <span>Overview</span>
+
+            </a>
+
+            <a class="nav-link"
+               href="#profile"
+               data-section="profile">
+
+                <i class="bx bx-user"></i>
+                <span>My profile</span>
+
+            </a>
+
+            <a class="nav-link"
+               href="#security"
+               data-section="security">
+
+                <i class="bx bx-shield-quarter"></i>
+                <span>Security</span>
+
+            </a>
+
+        </nav>
+
+        <!-- Desktop Navigation -->
+            <nav
+                class="desktop-nav"
+                aria-label="Main Navigation"
+            >
+                <a href="index.html">Home</a>
+                <a href="index.html#who">Who Are We</a>
+                <a href="index.html#works">Our Works</a>
+                <a href="index.html#join">Join With Us</a>
+                <a href="index.html#contact">Reach Out With Us</a>
+            </nav>
+
+            <!-- Login / Profile Button -->
+            <!-- Profile 
+      <button class="profile-btn" aria-label="Login">
+        <i class="fa fa-user-circle"></i>
+      </button>
+    -->
+      <div class="placeholder" class="profile-btn"></div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                type="button"
+                aria-label="Open Navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav
+            class="mobile-nav"
+            id="mobileNav"
+            aria-label="Mobile Navigation"
+        >
+            <a href="index.html">Home</a>
+            <a href="index.html#who">Who Are We</a>
+            <a href="index.html#works">Our Works</a>
+            <a href="index.html#join">Join With Us</a>
+            <a href="index.html#contact">Reach Out With Us</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton" type="button">
+            <i class="bx bx-log-out"></i>
+            <span>Log out</span>
+        </button>
+
+        <p class="sidebar-foot">TEAM UNITY · MEMBER PORTAL</p>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="eyebrow">MEMBER PORTAL</p>
+                <h1 id="welcomeTitle">Welcome back</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>Account active</span>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+
+            <!-- =================================
+                 OVERVIEW SECTION
+            ================================== -->
+
+            <section class="dashboard-section active"
+                     id="overview"
+                     aria-label="Overview">
+
+                <!-- PROFILE PHOTO -->
+                <div class="profile-photo-section">
+
+                    <div class="profile-photo-card">
+
+                        <div class="profile-photo-copy">
+
+                            <p class="eyebrow">WELCOME</p>
+
+                            <h2>Welcome to Team Unity</h2>
+
+                            <p>
+                                <strong>Your community! Your Journey!</strong>
+                                Welcome to our community where you can build
+                                and develop your life and career with us.
+                            </p>
+
+                            <div class="profile-photo-actions">
+
+                                <label class="primary-button upload-photo-button"
+                                       for="profilePhotoInput">
+                                    Upload photo
+                                </label>
+
+                                <button class="secondary-button remove-photo-button"
+                                        id="removePhotoButton"
+                                        type="button"
+                                        hidden>
+                                    Remove photo
+                                </button>
+
+                                <input
+                                    id="profilePhotoInput"
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    hidden
+                                >
+
+                            </div>
+
+                            <p class="photo-help">
+                                JPG, PNG or WEBP · Maximum 5 MB
+                            </p>
+
+                            <p class="inline-message"
+                               id="photoMessage"
+                               role="status"
+                               aria-live="polite"></p>
+
+                        </div>
+
+
+                        <div class="profile-photo-frame">
+
+                            <img
+                                id="profilePhotoPreview"
+                                alt="Your profile photo"
+                                hidden
+                            >
+
+                            <i
+                                id="defaultProfileIcon"
+                                class="bx bx-user-circle"
+                                aria-hidden="true">
+                            </i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="dashboard-stats">
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">MEMBER TYPE</span>
+
+                        <strong id="statType">—</strong>
+
+                        <small>Your registration category</small>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">MEMBER SINCE</span>
+
+                        <strong id="statSince">—</strong>
+
+                        <small>Your registration date</small>
+
+                    </article>
+
+
+                    <article class="stat-card verification-card">
+
+                        <span class="stat-label">PROFILE STATUS</span>
+
+                        <strong class="profile-status" id="profileStatus">
+                            Registered
+                        </strong>
+
+                        <small>Your details are saved securely</small>
+
+
+                        <div class="verification-info">
+
+                            <button
+                                type="button"
+                                class="verification-info-button"
+                                id="verificationInfoButton"
+                                aria-label="Information about verification"
+                                aria-expanded="false"
+                                aria-controls="verificationInfoPopup"
+                                title="Learn about member verification">
+
+                                <i class="bx bx-info-circle"></i>
+
+                            </button>
+
+
+                            <div
+                                class="verification-info-popup"
+                                id="verificationInfoPopup"
+                                role="tooltip"
+                                hidden>
+
+                                <strong>
+                                    Become an Official TEAM UNITY Member!
+                                </strong>
+
+                                <p>
+                                    Get verified to become an officially
+                                    recognised artist or trainer in TEAM UNITY.
+                                </p>
+
+                                <p>
+                                    Submit your verification request using
+                                    the <strong>Get Verified</strong> button.
+                                    Our team will review your request and
+                                    update your membership status.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="primary-button verification-button"
+                            id="verifyButton">
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 MY PROFILE SECTION
+            ================================== -->
+
+            <section class="dashboard-section"
+                     id="profile"
+                     aria-label="My profile"
+                     hidden>
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">PERSONAL INFORMATION</p>
+                            <h2>My profile</h2>
+
+                            <p class="panel-description">
+                                Review and update the details associated
+                                with your membership.
+                            </p>
+                        </div>
+
+                        <!--<button
+                            class="secondary-button"
+                            id="editProfileButton"
+                            type="button">
+                            Edit profile
+                        </button>-->
+
+                    </div>
+
+
+                    <div class="profile-grid" id="profileDetails">
+                        <p class="loading-text">Loading your profile…</p>
+                    </div>
+
+
+                    <!-- EDIT PROFILE FORM -->
+                    <form id="profileForm" class="edit-form" hidden>
+
+                        <div class="edit-grid">
+
+                            <label>
+                                Full name
+                                <input name="full_name" required maxlength="120">
+                            </label>
+
+                            <label>
+                                Date of birth
+                                <input name="date_of_birth" type="date" required>
+                            </label>
+
+                            <label>
+                                Blood group
+                                <input name="blood_group" required maxlength="10">
+                            </label>
+
+                            <label>
+                                Gender
+                                <input name="gender" required maxlength="40">
+                            </label>
+
+                            <label>
+                                Contact number
+                                <input name="contact_number"
+                                       inputmode="numeric"
+                                       pattern="[0-9]{10}"
+                                       maxlength="10"
+                                       required>
+                            </label>
+
+                            <label>
+                                WhatsApp number
+                                <input name="whatsapp_number"
+                                       inputmode="numeric"
+                                       pattern="[0-9]{10}"
+                                       maxlength="10"
+                                       required>
+                            </label>
+
+                            <label>
+                                Emergency number
+                                <input name="emergency_number"
+                                       inputmode="numeric"
+                                       pattern="[0-9]{10}"
+                                       maxlength="10"
+                                       required>
+                            </label>
+
+                            <label class="full-width">
+                                Address
+                                <textarea name="address" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                Profession
+                                <select name="profession" required>
+                                    <option value="School">School</option>
+                                    <option value="College">College</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Other profession
+                                <input name="other_profession" maxlength="120">
+                            </label>
+
+                            <label>
+                                School name
+                                <input name="school_name" maxlength="160">
+                            </label>
+
+                            <label>
+                                School year
+                                <input name="school_year" maxlength="60">
+                            </label>
+
+                            <label>
+                                College name
+                                <input name="college_name" maxlength="160">
+                            </label>
+
+                            <label>
+                                College year
+                                <input name="college_year" maxlength="60">
+                            </label>
+
+                            <label>
+                                Work role
+                                <input name="work_role" maxlength="160">
+                            </label>
+
+                            <label>
+                                Interested art form
+                                <input name="interested_art_form" maxlength="160">
+                            </label>
+
+                            <label class="full-width">
+                                Known art forms
+                                <textarea name="known_art_forms" rows="2"></textarea>
+                            </label>
+
+                            <label class="full-width">
+                                Other skills
+                                <textarea name="other_skills" rows="2"></textarea>
+                            </label>
+
+                            <label class="full-width">
+                                Portfolio link
+                                <input name="portfolio_link"
+                                       type="url"
+                                       maxlength="500"
+                                       placeholder="https://">
+                            </label>
+
+                            <label class="full-width">
+                                Additional information
+                                <textarea name="additional_information" rows="3"></textarea>
+                            </label>
+
+                        </div>
+
+
+                        <p class="form-note">
+                            Your email, username, member type and declaration
+                            are protected and cannot be changed here.
+                        </p>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                class="secondary-button"
+                                id="cancelEditButton"
+                                type="button">
+                                Cancel
+                            </button>
+
+                            <button
+                                class="primary-button"
+                                id="saveProfileButton"
+                                type="submit">
+                                Save changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =================================
+                 SECURITY SECTION
+            ================================== -->
+
+            <section class="dashboard-section"
+                     id="security"
+                     aria-label="Security"
+                     hidden>
+
+                <section class="panel security-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">ACCOUNT PROTECTION</p>
+
+                            <h2>Security</h2>
+
+                            <p class="panel-description">
+                                Change your account password whenever you need to.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="passwordForm" class="password-form">
+
+                        <label>
+                            New password
+
+                            <input
+                                name="new_password"
+                                type="password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                                placeholder="At least 8 characters">
+                        </label>
+
+
+                        <label>
+                            Confirm new password
+
+                            <input
+                                name="confirm_password"
+                                type="password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                                placeholder="Enter it again">
+                        </label>
+
+
+                        <button
+                            class="primary-button"
+                            id="changePasswordButton"
+                            type="submit">
+                            Update password
+                        </button>
+
+                    </form>
+
+
+                    <p class="inline-message"
+                       id="passwordMessage"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <!-- © --> <span id="currentYear"></span> • All right reserved to Team Unity.
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
