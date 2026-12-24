@@ -1,0 +1,857 @@
+
+/* =========================================
+   TEAM UNITY - ARTIST PROFILES
+========================================= */
+
+:root {
+  --blue: #3354A5;
+  --blue-700: #24407f;
+  --blue-900: #16264c;
+  --blue-100: #dde4f3;
+  --blue-050: #f1f4fa;
+
+  --yellow: #E6E196;
+  --yellow-600: #c9c36f;
+  --yellow-800: #8f8a48;
+  --yellow-050: #faf9ee;
+
+  --ink: var(--blue-900);
+  --paper: #fdfdfa;
+  --paper-500: #8989896c;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --container: 1180px;
+  --radius: 14px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--container);
+  margin: auto;
+  padding: 0 28px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: white;
+  border-bottom: 1px solid var(--blue-100);
+}
+
+.nav-wrap {
+  height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-text b {
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.brand-text small {
+  font-size: 1.2rem;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-nav a {
+  padding: 10px 14px;
+  border-radius: 30px;
+  font-size: .88rem;
+  color: var(--blue-700);
+  transition: .3s;
+}
+
+.desktop-nav a:hover {
+  background: var(--blue-050);
+}
+
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--blue-100);
+  border-radius: 10px;
+  background: white;
+  font-size: 1.3rem;
+  color: var(--blue-900);
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  padding: 10px 28px 20px;
+  border-top: 1px solid var(--blue-100);
+  background: white;
+}
+
+.mobile-nav a {
+  padding: 13px 4px;
+  color: var(--blue-700);
+  border-bottom: 1px solid var(--blue-050);
+}
+
+.mobile-nav.active {
+  display: flex;
+}
+
+
+/* =========================================
+   MAIN ARTIST SECTION
+========================================= */
+
+.artist-page {
+  min-height: 100vh;
+  padding: 115px 20px 30px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      var(--blue-700),
+      var(--blue-900) 75%
+    );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.artist-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 15px 0 35px;
+}
+
+
+/* =========================================
+   ARTIST SLIDER
+========================================= */
+
+.artist-slider {
+  width: min(100%, 510px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.artist-card {
+  width: 100%;
+  max-width: 430px;
+  min-height: 580px;
+
+  background: var(--paper);
+
+  border: 8px solid white;
+  outline: 5px solid var(--yellow-600);
+  outline-offset: -17px;
+
+  border-radius: 28px;
+  padding: 34px 22px 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+  animation: cardIn .4s var(--ease);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   ARTIST IMAGE
+========================================= */
+
+.artist-image-wrapper {
+  width: 240px;
+  height: 240px;
+  max-width: 75%;
+
+  border-radius: 50%;
+  background: var(--blue-900);
+
+  overflow: hidden;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 20px;
+}
+
+.artist-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-initials {
+  color: white;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   ARTIST DETAILS
+========================================= */
+
+.artist-details {
+  width: 100%;
+}
+
+.field-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .9rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.artist-name-section h2 {
+  background: var(--blue-900);
+  color: white;
+
+  border-radius: 30px;
+  padding: 12px 15px;
+
+  text-align: center;
+  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skills-section {
+  margin-top: 13px;
+  background: var(--blue-900);
+
+  padding: 14px;
+  border-radius: 20px;
+}
+
+.skills-heading {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.skills-heading h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: white;
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.skill-chip {
+  background: white;
+  color: var(--blue-900);
+
+  min-height: 38px;
+  padding: 7px 10px;
+
+  border-radius: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 1.25;
+
+  min-width: 0;
+}
+
+.skill-chip span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.skill-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   SKILL COLOUR LEVELS
+========================================= */
+
+.skill-dot.beginner,
+.legend-dot.beginner {
+  background: #b8b8b8;
+}
+
+.skill-dot.intermediate,
+.legend-dot.intermediate {
+  background: #31945c;
+}
+
+.skill-dot.between-level,
+.legend-dot.between-level {
+  background: #2872df;
+}
+
+.skill-dot.advanced,
+.legend-dot.advanced {
+  background: #ed5555;
+}
+
+.skill-dot.master,
+.legend-dot.master {
+  background: #e2c52d;
+}
+
+
+/* =========================================
+   EXTRA INFORMATION
+========================================= */
+
+.artist-extra-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 15px;
+  padding: 12px 5px 0;
+
+  border-top: 1px solid var(--blue-100);
+}
+
+.extra-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.extra-item:last-child {
+  text-align: right;
+}
+
+.extra-item span {
+  color: #aab7d7;
+  font-size: .7rem;
+}
+
+.extra-item strong {
+  color: var(--yellow);
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SLIDER ARROWS
+========================================= */
+
+.slider-arrow {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-50%);
+
+  width: 48px;
+  height: 60px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: rgba(255,255,255,.3);
+  color: var(--blue-900);
+
+  font-size: 2rem;
+  font-weight: 800;
+
+  z-index: 5;
+
+  transition: .3s;
+}
+
+.slider-arrow:hover {
+  background: var(--yellow);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.prev-arrow {
+  left: -55px;
+}
+
+.next-arrow {
+  right: -55px;
+}
+
+
+/* =========================================
+   SLIDER DOTS
+========================================= */
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.slider-dot {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255,255,255,.4);
+  transition: .3s;
+}
+
+.slider-dot.active {
+  width: 26px;
+  background: var(--yellow);
+}
+
+
+/* =========================================
+   RIGHT SIDE INFO BUTTON
+========================================= */
+
+.info-button {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 43px;
+  height: 43px;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  background: white;
+  color: var(--blue-900);
+
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: bold;
+
+  z-index: 110;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.info-button:hover {
+  background: var(--yellow);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+/* =========================================
+   INFORMATION OVERLAY
+========================================= */
+
+.info-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 200;
+
+  background: rgba(0,0,0,.55);
+
+  display: none;
+  justify-content: flex-end;
+}
+
+.info-overlay.active {
+  display: flex;
+}
+
+.info-panel {
+  width: min(380px, 90vw);
+  height: 100%;
+
+  background: var(--paper);
+
+  padding: 75px 28px 30px;
+
+  position: relative;
+
+  overflow-y: auto;
+
+  animation: panelIn .3s var(--ease);
+}
+
+@keyframes panelIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.info-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--blue-050);
+  color: var(--blue-900);
+
+  font-size: 1.7rem;
+}
+
+.info-panel h2 {
+  font-size: 1.6rem;
+  color: var(--blue-900);
+}
+
+.info-description {
+  color: var(--blue-700);
+  font-size: .88rem;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.legend-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.legend-item strong {
+  color: var(--blue-900);
+  font-size: .9rem;
+}
+
+.legend-item small {
+  color: var(--blue-700);
+  font-size: .75rem;
+}
+
+
+/* =========================================
+   BOTTOM INFO BAR
+========================================= */
+
+.bottom-info-bar {
+  width: 100%;
+  max-width: 1100px;
+
+  min-height: 70px;
+
+  margin-top: 20px;
+
+  background: white;
+  border-radius: 22px;
+
+  /* Intentionally empty.
+     Add your content here later. */
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  background: var(--blue-900);
+  color: #c3cce6;
+  text-align: center;
+  padding: 17px;
+  font-size: .8rem;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 860px) {
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  .artist-card {
+    max-width: 400px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .nav-wrap {
+    height: 70px;
+  }
+
+  .artist-page {
+    padding: 100px 18px 20px;
+  }
+
+  .artist-section {
+    padding: 10px 0 20px;
+  }
+
+  .artist-slider {
+    width: calc(100% - 42px);
+  }
+
+  .artist-card {
+    min-height: 0;
+    max-width: 100%;
+
+    padding: 26px 12px 20px;
+
+    border-width: 7px;
+    outline-offset: -15px;
+    border-radius: 23px;
+  }
+
+  .artist-image-wrapper {
+    width: 210px;
+    height: 210px;
+    margin-bottom: 15px;
+  }
+
+  .artist-initials {
+    font-size: 3rem;
+  }
+
+  .artist-name-section h2 {
+    font-size: .95rem;
+    padding: 10px;
+  }
+
+  .skills-section {
+    padding: 11px;
+  }
+
+  .skills-list {
+    gap: 8px;
+  }
+
+  .skill-chip {
+    font-size: .65rem;
+    min-height: 36px;
+    padding: 7px 9px;
+  }
+
+  .slider-arrow {
+    width: 37px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .prev-arrow {
+    left: -38px;
+  }
+
+  .next-arrow {
+    right: -38px;
+  }
+
+  .info-button {
+    right: 12px;
+    bottom: 105px;
+    top: auto;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .info-button:hover {
+    transform: scale(1.08);
+  }
+
+  .bottom-info-bar {
+    min-height: 65px;
+    margin-top: 12px;
+    border-radius: 17px;
+  }
+
+  .artist-extra-info {
+    margin-top: 12px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .artist-image-wrapper {
+    width: 175px;
+    height: 175px;
+  }
+
+  .artist-card {
+    padding: 24px 10px 17px;
+  }
+
+  .skill-chip {
+    font-size: .59rem;
+  }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

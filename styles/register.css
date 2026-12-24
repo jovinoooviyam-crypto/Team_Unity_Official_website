@@ -1,0 +1,1014 @@
+
+/* =========================================================
+   TEAM UNITY — REGISTRATION
+   DESIGN SYSTEM V3
+   Concept: Modern Editorial / Professional Portal
+========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+========================================================= */
+
+/* =========================================================
+   01. ROOT VARIABLES
+   TEAM UNITY — BLUE & YELLOW THEME
+========================================================= */
+
+:root {
+
+    /* BRAND COLORS */
+    --primary: #20366F;
+    --primary-dark: #172950;
+    --primary-light: #4165B5;
+    --primary-soft: #EDF2FC;
+
+    /* ACCENT COLORS */
+    --accent: #F2C94C;
+    --accent-dark: #D9AA24;
+    --accent-soft: #FFF8DF;
+
+    /* BACKGROUND */
+    --background: #F5F7FB;
+    --surface: #FFFFFF;
+    --surface-secondary: #F9FAFD;
+
+    /* TEXT */
+    --text-primary: #202124;
+    --text-secondary: #646873;
+    --text-muted: #9296A0;
+
+    /* BORDERS */
+    --border: #E2E6EF;
+    --border-focus: #20366F;
+
+    /* STATUS */
+    --success: #23845B;
+    --error: #D64545;
+
+    /* SHADOWS */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.035);
+    --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.045);
+
+    /* RADIUS */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    /* TRANSITIONS */
+    --transition: 0.25s ease;
+}
+
+/* =========================================================
+   02. GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 45px 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* =========================================================
+   03. REGISTRATION SECTION
+========================================================= */
+
+.registration-section {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto 28px;
+    padding: 38px 42px;
+
+    background: var(--surface);
+
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    animation: sectionAppear 0.5s ease both;
+}
+
+@keyframes sectionAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   04. SECTION HEADING
+========================================================= */
+
+.section-heading {
+    position: relative;
+    margin-bottom: 34px;
+    padding-bottom: 23px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+
+    margin-bottom: 15px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.section-heading h2 {
+    color: var(--text-primary);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    max-width: 540px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   05. FORM GROUP
+========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-bottom: 24px;
+}
+
+.form-group > label {
+    color: var(--text-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+
+/* =========================================================
+   06. INPUT FIELDS
+========================================================= */
+
+.form-group input:not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+    min-height: 49px;
+
+    padding: 12px 15px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+
+/* PLACEHOLDER */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A3A6AE;
+    font-size: 12px;
+}
+
+
+/* FOCUS */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    background: var(--surface);
+
+    border-color: var(--border-focus);
+
+    box-shadow: 0 0 0 3px rgba(111, 32, 32, 0.09);
+}
+
+
+/* HOVER */
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #C7A5A5;
+}
+
+
+/* =========================================================
+   07. SELECT DROPDOWN
+========================================================= */
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+
+    padding-right: 42px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23707078' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 15px;
+}
+
+.form-group select option {
+    color: var(--text-primary);
+    background: white;
+}
+
+/* =========================================================
+   08. TEXTAREA
+========================================================= */
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group textarea:focus {
+    resize: vertical;
+}
+
+
+/* =========================================================
+   09. CHECKBOX GROUP
+========================================================= */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   10. FORM DESCRIPTION
+========================================================= */
+
+.form-description {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    margin-top: -3px;
+}
+
+
+/* =========================================================
+   11. CONDITIONAL FIELDS
+========================================================= */
+
+/* JavaScript controls visibility of these fields */
+
+.profession-conditional,
+.artist-art-form,
+.trainer-art-form,
+.experience-conditional,
+.organization-conditional,
+.previous-events-conditional {
+
+    display: none;
+}
+
+
+/* =========================================================
+   12. DECLARATION SECTION
+========================================================= */
+
+.declaration-section {
+
+    margin-top: 35px;
+    padding: 24px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.declaration-section h3 {
+
+    color: var(--primary);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.declaration-section p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.declaration-section .checkbox-group {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.declaration-section .checkbox-group label {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   13. BUTTONS
+========================================================= */
+
+button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 49px;
+
+    padding: 0 28px;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+button:hover {
+
+    background: var(--primary-dark);
+
+    box-shadow: 0 5px 15px rgba(111, 32, 32, 0.18);
+
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(111, 32, 32, 0.25);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   14. FORM VALIDATION
+========================================================= */
+
+/* Invalid text inputs */
+.form-group input:invalid:not(:placeholder-shown):not([type="date"]) {
+    border-color: var(--error);
+}
+
+/* Valid inputs */
+.form-group input:valid:not(:placeholder-shown):not([type="date"]) {
+    border-color: var(--success);
+}
+
+/* Date input default */
+.form-group input[type="date"] {
+    border-color: var(--border);
+}
+
+/* Date input focus */
+.form-group input[type="date"]:focus {
+    border-color: var(--primary);
+}
+
+/* =========================================================
+   15. DATE INPUT
+========================================================= */
+
+.form-group input[type="date"] {
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   16. REGISTRATION TYPE
+========================================================= */
+
+.registration-type-group select {
+    line-height: 1.5;
+}
+
+.registration-type-group select option {
+    padding: 10px;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE DESIGN
+========================================================= */
+
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 30px 16px;
+    }
+
+    .registration-section {
+        max-width: 650px;
+        padding: 32px 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px 11px;
+    }
+
+    .registration-section {
+        padding: 25px 19px;
+        margin-bottom: 17px;
+
+        border-radius: 13px;
+    }
+
+    .section-heading {
+        margin-bottom: 27px;
+        padding-bottom: 19px;
+    }
+
+    .section-number {
+        width: 35px;
+        height: 35px;
+
+        margin-bottom: 12px;
+
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .form-group {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .form-group > label {
+        font-size: 12px;
+    }
+
+    .form-group input:not([type="checkbox"]),
+    .form-group select,
+    .form-group textarea {
+        min-height: 46px;
+        padding: 11px 12px;
+
+        font-size: 12px;
+    }
+
+    .form-group textarea {
+        min-height: 90px;
+    }
+
+    .checkbox-group label {
+        font-size: 11px;
+    }
+
+    .declaration-section {
+        padding: 19px;
+        margin-top: 28px;
+    }
+
+    .declaration-section h3 {
+        font-size: 15px;
+    }
+
+    .declaration-section p {
+        font-size: 11px;
+    }
+
+    button {
+        width: 100%;
+        min-height: 47px;
+    }
+
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+/* =========================================================
+   19. MULTI-STEP REGISTRATION
+========================================================= */
+
+/* Hide all registration sections by default */
+
+.registration-section {
+    display: none;
+}
+
+/* Show only the active section */
+
+.registration-section.active {
+    display: block;
+    animation: sectionAppear 0.4s ease both;
+}
+
+/* Navigation buttons */
+
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    max-width: 780px;
+    margin: 0 auto 30px;
+}
+
+/* Previous button */
+
+.previous-btn {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.previous-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .form-navigation {
+        flex-direction: column;
+    }
+}
+
+/*  =====================================
+    ART FORM RADIO BUTTON 
+    ===================================== */
+
+
+/* ART FORM OPTIONS */
+.art-form-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+}
+.art-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border: 1px solid var(--blue-200);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.art-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+.art-option:has(input:checked) {
+    border-color: var(--blue);
+    background: var(--blue-050);
+}
+.art-option span {
+    font-size: 14px;
+    color: var(--blue-700);
+}
+@media (max-width: 600px) {
+    .art-form-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================ */
+/* REGISTRATION SUCCESS PAGE */
+/* ============================ */
+.registration-success {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: var(--blue-050);
+}
+.registration-success.active {
+    display: flex;
+}
+.success-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 50px 35px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+}
+.success-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e5f7ec;
+    color: #21864b;
+}
+.success-icon span {
+    font-size: 48px;
+    font-weight: 600;
+}
+.success-container h1 {
+    margin-bottom: 15px;
+    color: var(--blue-700);
+    font-size: 27px;
+    line-height: 1.3;
+}
+.success-message {
+    margin-bottom: 15px;
+    color: var(--blue-700);
+    font-size: 16px;
+    line-height: 1.7;
+}
+.success-submessage {
+    margin-bottom: 30px;
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.return-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: 48px;
+    padding: 14px 30px;
+    background-color: #20366F;
+    color: #ffffff !important;
+    border: 1px solid #20366F;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.return-login-btn:hover {
+    background-color: #172950;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+.success-footer {
+    margin-top: 35px;
+    color: #999999;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+@media (max-width: 600px) {
+    .success-container {
+        padding: 40px 22px;
+    }
+    .success-container h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================
+   CUSTOM REGISTRATION TYPE DROPDOWN
+===================================== */
+.registration-type-group {
+    position: relative;
+}
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+/* Preserve original select for form data */
+.registration-type-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+/* Dropdown trigger */
+.custom-select-trigger {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none;
+    transform: none;
+}
+.custom-select-trigger:hover {
+    background: var(--surface-secondary);
+    border-color: var(--primary-light);
+    box-shadow: none;
+    transform: none;
+}
+.custom-select-trigger:focus-visible {
+    outline: 3px solid rgba(32, 54, 111, 0.15);
+    outline-offset: 2px;
+}
+.custom-select-trigger.has-value {
+    color: var(--text-primary);
+}
+/* Arrow */
+.custom-select-arrow {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.2s ease;
+}
+.custom-select.open .custom-select-arrow {
+    transform: rotate(225deg) translateY(-2px);
+}
+/* Dropdown menu */
+.custom-select-menu {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    max-height: 300px;
+    overflow-y: auto;
+}
+.custom-select-menu[hidden] {
+    display: none;
+}
+/* Individual options */
+.custom-select-option {
+    width: 100%;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 13px;
+    background: transparent;
+    color: var(--text-primary);
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    box-shadow: none;
+    transform: none;
+}
+.custom-select-option:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: none;
+    transform: none;
+}
+.custom-select-option strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+}
+.custom-select-option small {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+.custom-select-option.selected {
+    background: var(--primary-soft);
+}
+.custom-select-option.selected small {
+    color: var(--text-secondary);
+}
+/* Validation */
+.registration-type-error {
+    display: block;
+    color: var(--error);
+    font-size: 11px;
+    margin-top: 5px;
+}
+.custom-select-trigger.invalid {
+    border-color: var(--error);
+}
+/* Mobile */
+@media (max-width: 480px) {
+    .custom-select-option {
+        padding: 13px 11px;
+    }
+    .custom-select-option strong {
+        font-size: 13px;
+    }
+    .custom-select-option small {
+        font-size: 10px;
+    }
+}
+
+/* =================== */
+/* PASSWORD CONDITIONS */
+/* =================== */
+
+.password-conditions[hidden] {
+    display: none;
+}
+
+.password-conditions {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.password-conditions p {
+    margin: 0;
+    font-size: 12px;
+    color: #dc2626;
+}
+.password-match {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #dc2626;
+}
+.password-conditions .valid,
+.password-match.valid {
+    color: #16a34a;
+}
+.password-conditions .invalid,
+.password-match.invalid {
+    color: #dc2626;
+}
+.password-match {
+    margin-top: 8px;
+}
