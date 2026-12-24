@@ -1002,7 +1002,7 @@ button { font-family: inherit; cursor: pointer; }
   height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(230, 225, 150, .3);
-  display: row;
+  display: gird;
   place-items: center;
 }
 
