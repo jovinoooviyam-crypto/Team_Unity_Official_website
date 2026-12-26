@@ -202,6 +202,24 @@ async function initEmailPage() {
 
       }, 1200);
 
+     if (error) throw error;
+
+if (data?.success === false) {
+  throw new Error(data.message || "Unable to process your request.");
+}
+
+sessionStorage.setItem(STORAGE.email, email);
+sessionStorage.removeItem(STORAGE.resetToken);
+
+showMessage(
+  "If this email is registered, a verification code will be sent.",
+  "success"
+);
+
+setTimeout(() => {
+  window.location.href = "otp-verification.html";
+}, 1200);
+
     } catch (error) {
 
       console.error("Email verification error:", error);
