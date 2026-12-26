@@ -14,7 +14,7 @@ import { createClient } from
 // SUPABASE CONFIGURATION
 // ==================================================
 
-const SUPABASE_URL = "wtyqoamsuhpxhvminyil";
+const SUPABASE_URL = "https://wtyqoamsuhpxhvminyil.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_jZplcvsUaiYgHRWvGzmhmQ_jE4OB3Pp";
 
