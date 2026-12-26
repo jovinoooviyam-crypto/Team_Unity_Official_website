@@ -11,9 +11,9 @@
 // SUPABASE CONFIGURATION
 // ==================================================
 
-const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+const SUPABASE_URL = "https://wtyqoamsuhpxhvminyil.supabase.co";
 
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_ANON_KEY = "sb_publishable_jZplcvsUaiYgHRWvGzmhmQ_jE4OB3Pp";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
