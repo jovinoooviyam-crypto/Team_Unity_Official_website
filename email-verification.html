@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3354A5">
+
+  <title>Email Verification | TEAM UNITY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="recovery.css">
+</head>
+
+<body data-page="email">
+
+  <main class="recovery-page">
+
+    <a href="index.html" class="back-home">
+      <span aria-hidden="true">←</span> Back to Home
+    </a>
+
+    <section class="recovery-card">
+
+      <a href="index.html" class="recovery-brand">
+        <span class="brand-symbol">TU</span>
+        <span class="brand-name">TEAM <b>UNITY</b></span>
+      </a>
+
+      <div class="step-indicator">
+        <span class="step active">1</span>
+        <span class="step-line"></span>
+        <span class="step">2</span>
+        <span class="step-line"></span>
+        <span class="step">3</span>
+      </div>
+
+      <div class="recovery-icon" aria-hidden="true">✉</div>
+
+      <p class="section-label">ACCOUNT RECOVERY</p>
+
+      <h1>Verify your email</h1>
+
+      <p class="description">
+        Enter the email address associated with your TEAM UNITY account.
+        We'll send you a verification code.
+      </p>
+
+      <form id="emailForm" class="recovery-form">
+
+        <label for="email">Registered Email Address</label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          autocomplete="email"
+          required
+        >
+
+        <button type="submit" class="recovery-btn" id="sendOtpBtn">
+          Send Verification Code <span>→</span>
+        </button>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="recovery-footer">
+        Remember your password?
+        <a href="index.html">Go back to Home</a>
+      </div>
+
+    </section>
+
+    <p class="copyright">
+      © 2026 TEAM UNITY. All rights reserved.
+    </p>
+
+  </main>
+
+  <script type="module" src="recovery.js"></script>
+</body>
+</html>
