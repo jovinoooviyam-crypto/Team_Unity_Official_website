@@ -186,7 +186,7 @@ if (forgotForm) {
         try {
 
             const redirectURL = new URL(
-                "reset-password.html",
+                "https://teamunityunofficial.vercel.app/forget_password.html",
                 window.location.href
             ).href;
 
