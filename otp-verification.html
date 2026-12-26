@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3354A5">
+
+  <title>OTP Verification | TEAM UNITY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="recovery.css">
+</head>
+
+<body data-page="otp">
+
+  <main class="recovery-page">
+
+    <a href="index.html" class="back-home">
+      <span aria-hidden="true">←</span> Back to Home
+    </a>
+
+    <section class="recovery-card">
+
+      <a href="index.html" class="recovery-brand">
+        <span class="brand-symbol">TU</span>
+        <span class="brand-name">TEAM <b>UNITY</b></span>
+      </a>
+
+      <div class="step-indicator">
+        <span class="step completed">✓</span>
+        <span class="step-line active-line"></span>
+        <span class="step active">2</span>
+        <span class="step-line"></span>
+        <span class="step">3</span>
+      </div>
+
+      <div class="recovery-icon" aria-hidden="true">⌑</div>
+
+      <p class="section-label">ACCOUNT RECOVERY</p>
+
+      <h1>Check your inbox</h1>
+
+      <p class="description">
+        Enter the six-digit verification code sent to your registered email address.
+      </p>
+
+      <p class="email-display" id="emailDisplay"></p>
+
+      <form id="otpForm" class="recovery-form">
+
+        <label for="otp">Verification Code</label>
+
+        <input
+          type="text"
+          id="otp"
+          name="otp"
+          class="otp-input"
+          placeholder="000000"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          required
+        >
+
+        <button type="submit" class="recovery-btn" id="verifyOtpBtn">
+          Verify Code <span>→</span>
+        </button>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="resend-area">
+        Didn't receive the code?
+        <button type="button" id="resendBtn" class="text-button">
+          Resend Code
+        </button>
+      </div>
+
+      <div class="recovery-footer">
+        <a href="email-verification.html">← Change Email Address</a>
+      </div>
+
+    </section>
+
+    <p class="copyright">
+      © 2026 TEAM UNITY. All rights reserved.
+    </p>
+
+  </main>
+
+  <script type="module" src="recovery.js"></script>
+</body>
+</html>
