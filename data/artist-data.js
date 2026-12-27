@@ -68,7 +68,7 @@ window.TEAM_DATA = [
       { name: "Parai", level: "lv5" },
       { name: "oyil", level: "lv5" },
       { name: "Lead", level: "lv5" },
-      { name: "organizer", level: "lv5" },
+      { name: "Organizer", level: "lv5" },
       { name: "Dance", level: "lv5" }
     ]
   },
