@@ -61,7 +61,7 @@ window.TEAM_DATA = [
 
   {
     name: "Mani Pandian",
-    role: "Leader",
+    role: "leader",
     photo: "src/MP-anna.jpg",
 
     skills: [
@@ -75,7 +75,7 @@ window.TEAM_DATA = [
 
   {
     name: "Saran",
-    role: "Co-Lead",
+    role: "co-lead",
     photo: "",
 
     skills: [
