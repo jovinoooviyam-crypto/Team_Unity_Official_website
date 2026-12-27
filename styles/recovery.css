@@ -676,3 +676,8 @@ input:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.TUBL {
+  height: 39px;
+  width: 39px;
+}
