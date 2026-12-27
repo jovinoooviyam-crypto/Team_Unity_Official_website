@@ -175,7 +175,7 @@ a {
 
   border-radius: 11px;
 
-  background: var(--blue);
+  background: transparent;
   color: var(--yellow);
 
   font-family: var(--font-display);
