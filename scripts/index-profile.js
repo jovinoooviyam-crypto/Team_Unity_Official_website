@@ -2,7 +2,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // ==========================================
-// SUPABASE CONFIGURATION
+// TEAM UNITY - HOMEPAGE PROFILE PHOTO
 // ==========================================
 
 const SUPABASE_URL =
@@ -14,6 +14,7 @@ const SUPABASE_ANON_KEY =
 
 // ==========================================
 // AUTH STORAGE
+// Must match dashboard.js
 // ==========================================
 
 const authStorage = {
@@ -63,7 +64,7 @@ const supabase = createClient(
 
 
 // ==========================================
-// PROFILE PHOTO ELEMENTS
+// HTML ELEMENTS
 // ==========================================
 
 const profilePhoto =
@@ -74,7 +75,7 @@ const defaultIcon =
 
 
 // ==========================================
-// SHOW DEFAULT ICON
+// DEFAULT ICON
 // ==========================================
 
 function showDefaultIcon() {
@@ -92,7 +93,7 @@ function showDefaultIcon() {
 
 
 // ==========================================
-// SHOW PROFILE PHOTO
+// DISPLAY PROFILE PHOTO
 // ==========================================
 
 function showProfilePhoto(url) {
@@ -121,14 +122,18 @@ function showProfilePhoto(url) {
 
 
 // ==========================================
-// LOAD LOGGED-IN USER PHOTO
+// LOAD PROFILE PHOTO
 // ==========================================
+
+let photoRequestId = 0;
 
 async function loadIndexProfilePhoto() {
 
+    const requestId = ++photoRequestId;
+
     try {
 
-        // Check logged-in session.
+        // Get current session.
 
         const {
             data: { session },
@@ -162,7 +167,7 @@ async function loadIndexProfilePhoto() {
         }
 
 
-        // Get profile photo storage path.
+        // Get the same photo path used by dashboard.js.
 
         const photoPath =
             user.user_metadata?.profile_photo_path;
@@ -175,7 +180,7 @@ async function loadIndexProfilePhoto() {
         }
 
 
-        // Generate signed image URL.
+        // Generate signed URL from the existing bucket.
 
         const {
             data,
@@ -186,15 +191,25 @@ async function loadIndexProfilePhoto() {
 
         if (error) throw error;
 
+        // Ignore outdated requests.
 
-        // Display profile picture.
+        if (requestId !== photoRequestId) return;
+
+        if (!data?.signedUrl) {
+
+            showDefaultIcon();
+            return;
+
+        }
 
         showProfilePhoto(data.signedUrl);
 
     } catch (error) {
 
+        if (requestId !== photoRequestId) return;
+
         console.error(
-            'Index profile photo error:',
+            'TEAM UNITY homepage profile photo error:',
             error
         );
 
@@ -209,25 +224,35 @@ async function loadIndexProfilePhoto() {
 // INITIALIZE
 // ==========================================
 
+showDefaultIcon();
+
 loadIndexProfilePhoto();
 
 
 // ==========================================
-// AUTH STATE CHANGES
+// AUTHENTICATION CHANGES
 // ==========================================
 
 supabase.auth.onAuthStateChange((event, session) => {
 
     if (event === 'SIGNED_OUT' || !session) {
 
+        photoRequestId++;
+
         showDefaultIcon();
 
-    } else if (
+        return;
+
+    }
+
+    if (
         event === 'SIGNED_IN' ||
-        event === 'USER_UPDATED'
+        event === 'USER_UPDATED' ||
+        event === 'TOKEN_REFRESHED'
     ) {
 
-        // Defer Supabase calls until the auth callback completes.
+        // Run after the auth callback completes.
+
         setTimeout(() => {
             loadIndexProfilePhoto();
         }, 0);
