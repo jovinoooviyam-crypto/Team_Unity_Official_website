@@ -1,34 +1,20 @@
+
 /*
 =========================================================
  TEAM UNITY — PASSWORD RECOVERY
- Email Verification → OTP Verification → Reset Password
- Supabase Edge Functions
+ GOOGLE APPS SCRIPT BACKEND
+ Email → OTP → Reset Password
 =========================================================
 */
 
-import { createClient } from
-"https://esm.sh/@supabase/supabase-js@2";
 
-
-// ========================================================
-// SUPABASE CONFIGURATION
-// ========================================================
-
-// Replace these with your actual Supabase project details.
-
-const SUPABASE_URL = "https://wtyqoamsuhpxhvminyil.supabase.co";
-
-const SUPABASE_ANON_KEY = "sb_publishable_jZplcvsUaiYgHRWvGzmhmQ_jE4OB3Pp";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-
-// ========================================================
+// =======================================================
 // CONFIGURATION
-// ========================================================
+// =======================================================
+
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbzBS9gDbe9Ve7Cpq1f2XM4fGPXHYi6aQ7QWaOowojWXxe4ATePAxy2_bPGTFQqjrS1_/exec";
+
 
 const PAGES = {
   email: "email-verification.html",
@@ -37,36 +23,38 @@ const PAGES = {
   home: "index.html"
 };
 
+
 const STORAGE = {
   email: "tu_recovery_email",
   resetToken: "tu_recovery_reset_token"
 };
 
 
-// ========================================================
-// SHARED HELPERS
-// ========================================================
+// =======================================================
+// HTML HELPERS
+// =======================================================
 
 const $ = (id) => document.getElementById(id);
 
 
 function showMessage(message, type = "") {
 
-  const messageElement = $("formMessage");
+  const element = $("formMessage");
 
-  if (!messageElement) return;
+  if (!element) return;
 
-  messageElement.textContent = message;
+  element.textContent = message;
 
-  messageElement.className = "form-message";
+  element.className = "form-message";
 
   if (type) {
-    messageElement.classList.add(type);
+    element.classList.add(type);
   }
+
 }
 
 
-function setLoading(button, loading, loadingText = "Please wait...") {
+function setLoading(button, loading, text = "Please wait...") {
 
   if (!button) return;
 
@@ -74,7 +62,7 @@ function setLoading(button, loading, loadingText = "Please wait...") {
 
     button.dataset.originalText = button.innerHTML;
 
-    button.innerHTML = loadingText;
+    button.innerHTML = text;
 
     button.disabled = true;
 
@@ -86,6 +74,7 @@ function setLoading(button, loading, loadingText = "Please wait...") {
     button.disabled = false;
 
   }
+
 }
 
 
@@ -126,11 +115,155 @@ function normalizeEmail(email) {
 }
 
 
-// ========================================================
-// PAGE 1 — EMAIL VERIFICATION
-// ========================================================
+// =======================================================
+// GOOGLE APPS SCRIPT COMMUNICATION
+// HIDDEN IFRAME + POST MESSAGE
+// =======================================================
 
-async function initEmailPage() {
+function callRecovery(action, payload = {}) {
+
+  return new Promise((resolve, reject) => {
+
+    const iframe = document.createElement("iframe");
+
+    const frameName =
+      "tu_recovery_" + Date.now() + "_" +
+      Math.random().toString(36).slice(2);
+
+    iframe.name = frameName;
+
+    iframe.style.display = "none";
+
+    iframe.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(iframe);
+
+
+    const form = document.createElement("form");
+
+    form.method = "POST";
+
+    form.action = GOOGLE_SCRIPT_URL;
+
+    form.target = frameName;
+
+    form.style.display = "none";
+
+
+    const input = document.createElement("input");
+
+    input.type = "hidden";
+
+    input.name = "payload";
+
+    input.value = JSON.stringify({
+      action: action,
+      ...payload
+    });
+
+    form.appendChild(input);
+
+    document.body.appendChild(form);
+
+
+    let completed = false;
+
+    let timeout;
+
+
+    function cleanup() {
+
+      window.removeEventListener("message", messageHandler);
+
+      if (timeout) clearTimeout(timeout);
+
+      form.remove();
+
+      iframe.remove();
+
+    }
+
+
+    function finish(callback, value) {
+
+      if (completed) return;
+
+      completed = true;
+
+      cleanup();
+
+      callback(value);
+
+    }
+
+
+    function messageHandler(event) {
+
+      // Only accept messages from our own iframe.
+      if (event.source !== iframe.contentWindow) return;
+
+      const response = event.data;
+
+      if (
+        !response ||
+        response.type !== "TEAM_UNITY_RECOVERY_RESPONSE"
+      ) {
+        return;
+      }
+
+      const result = response.payload;
+
+      if (!result || typeof result.success !== "boolean") {
+
+        finish(
+          reject,
+          new Error("Invalid response from recovery server.")
+        );
+
+        return;
+
+      }
+
+      finish(resolve, result);
+
+    }
+
+
+    window.addEventListener("message", messageHandler);
+
+
+    timeout = setTimeout(() => {
+
+      finish(
+        reject,
+        new Error(
+          "The recovery server did not respond. Please try again."
+        )
+      );
+
+    }, 30000);
+
+
+    try {
+
+      form.submit();
+
+    } catch (error) {
+
+      finish(reject, error);
+
+    }
+
+  });
+
+}
+
+
+// =======================================================
+// PAGE 1 — EMAIL VERIFICATION
+// =======================================================
+
+function initEmailPage() {
 
   const form = $("emailForm");
 
@@ -148,9 +281,13 @@ async function initEmailPage() {
 
     const email = normalizeEmail(emailInput.value);
 
+
     if (!emailInput.checkValidity()) {
 
-      showMessage("Please enter a valid email address.", "error");
+      showMessage(
+        "Please enter a valid email address.",
+        "error"
+      );
 
       emailInput.focus();
 
@@ -158,67 +295,48 @@ async function initEmailPage() {
 
     }
 
+
     setLoading(button, true, "Sending code...");
+
 
     try {
 
-      // Start the recovery process through the server.
+      const data = await callRecovery("send_otp", {
+        email: email
+      });
 
-      const { data, error } = await supabase.functions.invoke(
-        "password-recovery-start",
-        {
-          body: {
-            email: email
-          }
-        }
-      );
 
-      if (error) throw error;
-
-      if (data?.success === false) {
+      if (!data.success) {
 
         throw new Error(
-          data.message || "Unable to process your request."
+          data.message || "Unable to send verification code."
         );
 
       }
 
-      // Store email temporarily for the next page.
 
-      sessionStorage.setItem(STORAGE.email, email);
+      sessionStorage.setItem(
+        STORAGE.email,
+        email
+      );
 
-      sessionStorage.removeItem(STORAGE.resetToken);
+      sessionStorage.removeItem(
+        STORAGE.resetToken
+      );
+
 
       showMessage(
         "If this email is registered, a verification code will be sent.",
         "success"
       );
 
-      // Move to OTP page.
 
       setTimeout(() => {
 
         redirectTo(PAGES.otp);
 
-      }, 1200);
+      }, 1000);
 
-     if (error) throw error;
-
-if (data?.success === false) {
-  throw new Error(data.message || "Unable to process your request.");
-}
-
-sessionStorage.setItem(STORAGE.email, email);
-sessionStorage.removeItem(STORAGE.resetToken);
-
-showMessage(
-  "If this email is registered, a verification code will be sent.",
-  "success"
-);
-
-setTimeout(() => {
-  window.location.href = "otp-verification.html";
-}, 1200);
 
     } catch (error) {
 
@@ -240,15 +358,16 @@ setTimeout(() => {
 }
 
 
-// ========================================================
+// =======================================================
 // PAGE 2 — OTP VERIFICATION
-// ========================================================
+// =======================================================
 
-async function initOtpPage() {
+function initOtpPage() {
 
   const form = $("otpForm");
 
   if (!form) return;
+
 
   const email = getStoredEmail();
 
@@ -260,8 +379,6 @@ async function initOtpPage() {
 
   const resendButton = $("resendBtn");
 
-
-  // The user must first complete email verification.
 
   if (!email) {
 
@@ -279,7 +396,8 @@ async function initOtpPage() {
   }
 
 
-  // Accept only numeric OTP characters.
+  if (!otpInput) return;
+
 
   otpInput.addEventListener("input", () => {
 
@@ -290,9 +408,9 @@ async function initOtpPage() {
   });
 
 
-  // ------------------------------------------------------
+  // -----------------------------------------------------
   // VERIFY OTP
-  // ------------------------------------------------------
+  // -----------------------------------------------------
 
   form.addEventListener("submit", async (event) => {
 
@@ -301,6 +419,7 @@ async function initOtpPage() {
     showMessage("");
 
     const otp = otpInput.value.trim();
+
 
     if (!/^\d{6}$/.test(otp)) {
 
@@ -315,47 +434,50 @@ async function initOtpPage() {
 
     }
 
-    setLoading(verifyButton, true, "Verifying...");
+
+    setLoading(
+      verifyButton,
+      true,
+      "Verifying..."
+    );
+
 
     try {
 
-      const { data, error } = await supabase.functions.invoke(
-        "password-recovery-verify",
-        {
-          body: {
-            email: email,
-            otp: otp
-          }
-        }
-      );
+      const data = await callRecovery("verify_otp", {
+        email: email,
+        otp: otp
+      });
 
-      if (error) throw error;
 
-      if (!data?.success || !data?.resetToken) {
+      if (!data.success || !data.resetToken) {
 
         throw new Error(
-          data?.message || "Invalid or expired verification code."
+          data.message ||
+          "Invalid or expired verification code."
         );
 
       }
 
-      // Store the temporary reset token.
 
       sessionStorage.setItem(
         STORAGE.resetToken,
         data.resetToken
       );
 
+
       showMessage(
         "Email verified successfully!",
         "success"
       );
+
 
       setTimeout(() => {
 
         redirectTo(PAGES.reset);
 
       }, 900);
+
 
     } catch (error) {
 
@@ -375,31 +497,29 @@ async function initOtpPage() {
   });
 
 
-  // ------------------------------------------------------
+  // -----------------------------------------------------
   // RESEND OTP
-  // ------------------------------------------------------
+  // -----------------------------------------------------
 
-  resendButton.addEventListener("click", async () => {
+  resendButton?.addEventListener("click", async () => {
 
     showMessage("");
 
-    setLoading(resendButton, true, "Sending...");
+    setLoading(
+      resendButton,
+      true,
+      "Sending..."
+    );
+
 
     try {
 
-      const { data, error } = await supabase.functions.invoke(
-        "password-recovery-start",
-        {
-          body: {
-            email: email,
-            resend: true
-          }
-        }
-      );
+      const data = await callRecovery("send_otp", {
+        email: email
+      });
 
-      if (error) throw error;
 
-      if (data?.success === false) {
+      if (!data.success) {
 
         throw new Error(
           data.message || "Unable to resend the code."
@@ -407,12 +527,14 @@ async function initOtpPage() {
 
       }
 
+
       showMessage(
         "If this email is registered, a new code will be sent.",
         "success"
       );
 
       otpInput.value = "";
+
 
     } catch (error) {
 
@@ -434,15 +556,16 @@ async function initOtpPage() {
 }
 
 
-// ========================================================
+// =======================================================
 // PAGE 3 — RESET PASSWORD
-// ========================================================
+// =======================================================
 
-async function initResetPage() {
+function initResetPage() {
 
   const form = $("resetForm");
 
   if (!form) return;
+
 
   const resetToken = getStoredResetToken();
 
@@ -455,8 +578,6 @@ async function initResetPage() {
   const resetButton = $("resetPasswordBtn");
 
 
-  // The user must have a verified reset token.
-
   if (!resetToken || !email) {
 
     redirectTo(PAGES.email);
@@ -466,37 +587,41 @@ async function initResetPage() {
   }
 
 
-  // ------------------------------------------------------
-  // SHOW / HIDE PASSWORD
-  // ------------------------------------------------------
+  if (!passwordInput || !confirmInput) return;
 
-  document.querySelectorAll(".toggle-password").forEach((button) => {
 
-    button.addEventListener("click", () => {
+  // -----------------------------------------------------
+  // PASSWORD VISIBILITY
+  // -----------------------------------------------------
 
-      const target = $(button.dataset.target);
+  document.querySelectorAll(".toggle-password")
+    .forEach(button => {
 
-      if (!target) return;
+      button.addEventListener("click", () => {
 
-      const isPassword = target.type === "password";
+        const target = $(button.dataset.target);
 
-      target.type = isPassword ? "text" : "password";
+        if (!target) return;
 
-      button.textContent = isPassword ? "Hide" : "Show";
+        const isPassword = target.type === "password";
 
-      button.setAttribute(
-        "aria-label",
-        isPassword ? "Hide password" : "Show password"
-      );
+        target.type = isPassword ? "text" : "password";
+
+        button.textContent = isPassword ? "Hide" : "Show";
+
+        button.setAttribute(
+          "aria-label",
+          isPassword ? "Hide password" : "Show password"
+        );
+
+      });
 
     });
 
-  });
 
-
-  // ------------------------------------------------------
+  // -----------------------------------------------------
   // PASSWORD STRENGTH
-  // ------------------------------------------------------
+  // -----------------------------------------------------
 
   passwordInput.addEventListener("input", () => {
 
@@ -505,6 +630,9 @@ async function initResetPage() {
     const strengthBar = $("strengthBar");
 
     const strengthText = $("strengthText");
+
+    if (!strengthBar || !strengthText) return;
+
 
     let score = 0;
 
@@ -537,9 +665,11 @@ async function initResetPage() {
       "Strong password."
     ];
 
+
     strengthBar.style.width = widths[score];
 
     strengthText.textContent = labels[score];
+
 
     if (score <= 2) {
 
@@ -558,9 +688,9 @@ async function initResetPage() {
   });
 
 
-  // ------------------------------------------------------
+  // -----------------------------------------------------
   // SUBMIT NEW PASSWORD
-  // ------------------------------------------------------
+  // -----------------------------------------------------
 
   form.addEventListener("submit", async (event) => {
 
@@ -568,12 +698,11 @@ async function initResetPage() {
 
     showMessage("");
 
+
     const newPassword = passwordInput.value;
 
     const confirmPassword = confirmInput.value;
 
-
-    // Minimum length.
 
     if (newPassword.length < 8) {
 
@@ -589,8 +718,6 @@ async function initResetPage() {
     }
 
 
-    // Password match.
-
     if (newPassword !== confirmPassword) {
 
       showMessage(
@@ -605,16 +732,11 @@ async function initResetPage() {
     }
 
 
-    // Basic strength requirement.
-
-    const hasUppercase = /[A-Z]/.test(newPassword);
-
-    const hasLowercase = /[a-z]/.test(newPassword);
-
-    const hasNumber = /[0-9]/.test(newPassword);
-
-
-    if (!hasUppercase || !hasLowercase || !hasNumber) {
+    if (
+      !/[A-Z]/.test(newPassword) ||
+      !/[a-z]/.test(newPassword) ||
+      !/[0-9]/.test(newPassword)
+    ) {
 
       showMessage(
         "Use uppercase, lowercase and numeric characters.",
@@ -626,33 +748,29 @@ async function initResetPage() {
     }
 
 
-    setLoading(resetButton, true, "Updating password...");
+    setLoading(
+      resetButton,
+      true,
+      "Updating password..."
+    );
 
 
     try {
 
-      const { data, error } = await supabase.functions.invoke(
-        "password-recovery-complete",
-        {
-          body: {
-            resetToken: resetToken,
-            newPassword: newPassword
-          }
-        }
-      );
+      const data = await callRecovery("reset_password", {
+        resetToken: resetToken,
+        newPassword: newPassword
+      });
 
-      if (error) throw error;
 
-      if (!data?.success) {
+      if (!data.success) {
 
         throw new Error(
-          data?.message || "Unable to reset your password."
+          data.message || "Unable to reset your password."
         );
 
       }
 
-
-      // Clear temporary recovery information.
 
       clearRecoveryData();
 
@@ -662,8 +780,6 @@ async function initResetPage() {
         "success"
       );
 
-
-      // Redirect after success.
 
       setTimeout(() => {
 
@@ -692,13 +808,11 @@ async function initResetPage() {
 }
 
 
-// ========================================================
-// INITIALIZE CORRECT PAGE
-// ========================================================
+// =======================================================
+// INITIALIZE CURRENT PAGE
+// =======================================================
 
-const currentPage = document.body.dataset.page;
-
-switch (currentPage) {
+switch (document.body.dataset.page) {
 
   case "email":
 
@@ -723,6 +837,6 @@ switch (currentPage) {
 
   default:
 
-    console.warn("Unknown recovery page.");
+    console.warn("Unknown password recovery page.");
 
 }
