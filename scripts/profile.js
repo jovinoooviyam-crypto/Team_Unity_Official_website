@@ -83,14 +83,19 @@ function filteredMembers() {
 
   const query = el.search.value.trim().toLowerCase();
 
-  const role = el.role.value;
+  const artform = el.role.value.trim().toLowerCase();
 
   const experience = el.exp.value;
 
   return TEAM.filter(member => {
 
+    const matchesArtform = !artform ||
+      member.skills.some(skill =>
+        skill.name.trim().toLowerCase() === artform
+      );
+
     return (
-      (!role || member.role === role) &&
+      matchesArtform &&
       matchesExperience(member, experience) &&
       matchesSearch(member, query)
     );
