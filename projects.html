@@ -185,53 +185,59 @@
     -->
 
         <!-- =================================================
-             DYNAMIC PROJECTS SECTION
-        ================================================== -->
+     DYNAMIC PROJECTS SECTION
+================================================== -->
 
-        <section
-            id="projects"
-            class="section-block"
-        >
+<section id="projects" class="section-block">
 
-            <div class="container">
+    <div class="container">
 
-                <!-- Section Heading -->
-                <div class="section-head">
+        <div class="section-head">
 
-                    <div class="empty-header">
-                        
-                    </div>
+            <div class="empty-header"></div>
 
-                    <div class="section-label">
-                        WHAT WE CREATE
-                    </div>
-
-                    <h2>
-                        Our Projects
-                    </h2>
-
-                    <p class="section-intro">
-                        Explore the projects created by Team Unity.
-                        Click a project poster to view its photos.
-                    </p>
-
-                </div>
-
-                <!--
-                    Project cards are generated dynamically
-                    by scripts/projects.js.
-                -->
-                <div
-                    id="projectsGrid"
-                    class="projects-grid"
-                ></div>
-
+            <div class="section-label">
+                WHAT WE CREATE
             </div>
 
-        </section>
+            <h2>
+                Our Projects
+            </h2>
 
-    </main>
+            <p class="section-intro">
+                Explore the projects created by Team Unity.
+                Use the filters to find School, Art Form and other events.
+                Click a project poster to view its photos.
+            </p>
 
+        </div>
+
+        <!-- FILTER BAR (chips are built by projects.js) -->
+        <div class="filter-wrap">
+
+            <div
+                id="filterBar"
+                class="filter-bar"
+                role="toolbar"
+                aria-label="Filter projects"
+            ></div>
+
+            <p
+                id="filterSummary"
+                class="filter-summary"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+        <div
+            id="projectsGrid"
+            class="projects-grid"
+        ></div>
+
+    </div>
+
+</section>
 
     <!-- =====================================================
          PROJECT PHOTO GALLERY
