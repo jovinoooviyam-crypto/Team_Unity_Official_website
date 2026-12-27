@@ -861,3 +861,42 @@ select:focus-visible {
 }
 
 
+.profile-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    overflow: hidden;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.index-profile-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+    display: block;
+}
+
+.index-profile-photo[hidden],
+#indexDefaultProfileIcon[hidden] {
+    display: none !important;
+}
+
+#indexDefaultProfileIcon {
+    font-size: 28px;
+}
