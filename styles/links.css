@@ -481,3 +481,22 @@ footer small {
     display: block;
     transform: none;
 }
+
+
+.profile-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.index-profile-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.index-profile-photo[hidden],
+#indexDefaultProfileIcon[hidden] {
+    display: none !important;
+}
