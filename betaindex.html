@@ -439,45 +439,38 @@ body.dark .switch::after {
 </footer>
 
 <script>
-function toggleTheme() {
-    document.body.classList.toggle("dark");
+const savedTheme = localStorage.getItem("teamUnityTheme");
 
-    localStorage.setItem(
-        "teamUnityTheme",
-        document.body.classList.contains("dark") ? "dark" : "light"
-    );
-}
+function applyTheme(theme) {
+    document.body.classList.remove("dark", "light");
 
-if (localStorage.getItem("teamUnityTheme") === "dark") {
-    document.body.classList.add("dark");
-}
-
-function toggleSettings() {
-    document.getElementById("settingsMenu")
-        .classList.toggle("show");
-}
-
-function toggleMenu() {
-    document.getElementById("navLinks")
-        .classList.toggle("show");
-}
-
-function showProfile() {
-    alert("Welcome to your Team Unity Profile!");
-}
-
-function openSection(section) {
-    alert("Opening " + section + " workspace!");
-}
-
-document.addEventListener("click", function(event) {
-    const settings = document.querySelector(".settings");
-
-    if (!settings.contains(event.target)) {
-        document.getElementById("settingsMenu")
-            .classList.remove("show");
+    if (theme === "dark") {
+        document.body.classList.add("dark");
+    } else if (theme === "light") {
+        document.body.classList.add("light");
     }
-});
+}
+
+function toggleTheme() {
+    const isDark = document.body.classList.contains("dark") ||
+        (!document.body.classList.contains("light") &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    const newTheme = isDark ? "light" : "dark";
+
+    localStorage.setItem("teamUnityTheme", newTheme);
+    applyTheme(newTheme);
+}
+
+applyTheme(savedTheme || "system");
+
+window.matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+        if (!localStorage.getItem("teamUnityTheme")) {
+            applyTheme("system");
+        }
+    });
+
 </script>
 
 </body>
